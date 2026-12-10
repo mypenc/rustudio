@@ -124,6 +124,7 @@ pub mod studio_hooks;
 pub mod studio_ribbon;
 pub mod service_visibility;
 pub mod studio_panels;
+pub mod notice;
 pub mod start_page;
 pub mod group_icons;
 pub mod touch_scroll;
