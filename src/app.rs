@@ -1555,6 +1555,16 @@ impl Editor {
     }
 
 
+    /// The first-launch notice; scripted runs (--screenshot, --self-test,
+    /// --bench, UI shots) skip it so they are not blocked.
+    pub fn show_notice(&mut self, ctx: &egui::Context) {
+        let scripted = self.harness.run.screenshot.is_some()
+            || self.harness.selftest.is_some()
+            || self.harness.run.bench.is_some()
+            || self.harness.ui_shots.is_some();
+        self.ui.notice.ui(ctx, scripted);
+    }
+
     pub fn open_path(&mut self, path: PathBuf) {
         // File > Recent remembers what a person opens (not test runs).
         let harness = self.harness.run.screenshot.is_some()
@@ -5997,6 +6007,9 @@ impl RustudioApp {
         if (ctx.zoom_factor() - ed.ui.zoom).abs() > 1e-3 {
             ctx.set_zoom_factor(ed.ui.zoom);
         }
+        // First-launch notice: drawn before the Setup Screen and the Start
+        // Page, which return early, so it is the first thing on screen.
+        ed.show_notice(&ctx);
         // First-run / quick Setup Screen (theme, layout, perf, haptics).
         if ed.setup_screen_ui(ui) {
             ed.virtual_mouse.show(&ctx, egui::Rect::NOTHING, true);

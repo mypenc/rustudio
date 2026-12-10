@@ -195,6 +195,10 @@ rustudio is an independent project. It is not made, endorsed or supported
 by Roblox Corporation. "Roblox" and "Roblox Studio" are trademarks of Roblox
 Corporation.
 
+The first time rustudio starts it shows a notice saying so (`src/notice.rs`);
+after "I understand" it stays hidden until the wording changes. Scripted runs
+(`--screenshot`, `--self-test`, `--bench`) skip it.
+
 This repository doesn't redistribute Roblox Studio or its content. Studio's
 built-in content is downloaded from Roblox's own CDN onto your machine on
 first launch.

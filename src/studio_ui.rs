@@ -193,6 +193,8 @@ pub struct UiState {
     pub layout_dirty: bool,
     pub grid_size: f32,
     pub about: bool,
+    /// The first-launch unofficial-project notice (src/notice.rs).
+    pub notice: crate::notice::Notice,
     /// Help > Send Debug Report… modal & Desktop crash notice (src/debug_report.rs).
     pub debug_report: crate::debug_report::DebugReportDialog,
     /// Set by Help / Mobile Menu "Check for Updates" to trigger `Updater::check_now`.
@@ -280,6 +282,7 @@ impl Default for UiState {
             layout_dirty: false,
             grid_size: rustudio_core::mech::GRID_SPACING,
             about: false,
+            notice: Default::default(),
             debug_report: Default::default(),
             check_updates_requested: false,
             setup_open: false,
