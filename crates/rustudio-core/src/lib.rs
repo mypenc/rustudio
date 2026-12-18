@@ -45,6 +45,7 @@ pub mod ios_ffi;
 pub mod android_ffi;
 #[cfg(any(target_os = "android", target_os = "ios"))]
 pub mod android_telemetry;
+pub mod tunnel;
 #[cfg(any(target_os = "ios", target_os = "android"))]
 pub mod ios_dialog;
 #[cfg(target_os = "android")]

@@ -297,7 +297,7 @@ function escapeHtmlAttr(value) {
 function requestPublicOrigin(req) {
   const configured = process.env.PUBLIC_ORIGIN || process.env.MCP_PUBLIC_ORIGIN;
   if (configured) return String(configured).replace(/\/+$/, "");
-  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "web.rustudio.org")
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "localhost")
     .split(",")[0]
     .trim();
   const protoHeader = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim().toLowerCase();

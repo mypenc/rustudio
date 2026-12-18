@@ -3,10 +3,10 @@
 //!
 //! Streams scrubbed device specs, GPU/renderer capabilities, 10-second
 //! frame-timing / hitch / memory heartbeats, warnings/errors, and previous
-//! crash reports to `https://web.rustudio.org/__debug_log` (or
+//! crash reports to `<tunnel origin>/__debug_log` (or
 //! `RUSTUDIO_DEBUG_REPORT_URL`) on a single non-blocking background thread.
 //!
-//! Enabled by default on Android and iOS early releases; can be disabled via
+//! Fork: OFF by default; opt in with `RUSTUDIO_AUTO_TELEMETRY=1` or the setting. Can be disabled via
 //! `RUSTUDIO_NO_AUTO_TELEMETRY=1` or the setting `android_auto_telemetry=false`.
 
 use std::collections::{HashSet, VecDeque};
@@ -17,7 +17,6 @@ use std::time::{Duration, Instant};
 
 use crate::log as core_log;
 
-const DEFAULT_URL: &str = "https://web.rustudio.org/__debug_log";
 const BATCH_MAX_BYTES: usize = 52 * 1024;
 const BATCH_MAX_LINES: usize = 160;
 const QUEUE_MAX_LINES: usize = 800;
@@ -67,7 +66,7 @@ fn resolve_url() -> String {
         .ok()
         .map(|s| s.trim().to_string())
         .filter(|s| !s.is_empty())
-        .unwrap_or_else(|| DEFAULT_URL.to_string())
+        .unwrap_or_else(crate::tunnel::debug_log_url)
 }
 
 pub fn enabled() -> bool {

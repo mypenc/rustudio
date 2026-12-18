@@ -25,7 +25,6 @@ use rustudio_core::log::Level;
 use rustudio_core::time::Instant;
 use rustudio_engine::theme;
 
-pub const DEFAULT_DEBUG_REPORT_URL: &str = "https://web.rustudio.org/__debug_log";
 #[cfg(not(target_arch = "wasm32"))]
 const SEND_BATCH_MAX_BYTES: usize = 56 * 1024;
 #[cfg(not(target_arch = "wasm32"))]
@@ -48,7 +47,7 @@ pub fn debug_report_url() -> String {
 pub fn resolve_debug_report_url(env_override: Option<&str>) -> String {
     match env_override.map(str::trim).filter(|s| !s.is_empty()) {
         Some(url) => url.to_string(),
-        None => DEFAULT_DEBUG_REPORT_URL.to_string(),
+        None => rustudio_core::tunnel::debug_log_url(),
     }
 }
 
@@ -1039,8 +1038,8 @@ mod tests {
 
     #[test]
     fn debug_report_url_uses_env_override_or_default() {
-        assert_eq!(resolve_debug_report_url(None), DEFAULT_DEBUG_REPORT_URL);
-        assert_eq!(resolve_debug_report_url(Some("   ")), DEFAULT_DEBUG_REPORT_URL);
+        assert_eq!(resolve_debug_report_url(None), rustudio_core::tunnel::debug_log_url());
+        assert_eq!(resolve_debug_report_url(Some("   ")), rustudio_core::tunnel::debug_log_url());
         assert_eq!(
             resolve_debug_report_url(Some("http://127.0.0.1:8088/__debug_log")),
             "http://127.0.0.1:8088/__debug_log"

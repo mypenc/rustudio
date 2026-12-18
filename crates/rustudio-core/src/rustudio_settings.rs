@@ -932,7 +932,7 @@ pub fn android_auto_telemetry() -> bool {
     if !cfg!(any(target_os = "android", target_os = "ios")) {
         return false;
     }
-    resolve_bool_on_default(
+    resolve_bool_off_default(
         env("RUSTUDIO_AUTO_TELEMETRY").as_deref(),
         saved("android_auto_telemetry").as_ref(),
     )

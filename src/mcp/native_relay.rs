@@ -20,8 +20,7 @@ use tungstenite::Message;
 
 use super::server::{handle_message, ClientInfo, Job, ReplySink, ToolResult};
 
-pub const DEFAULT_RELAY_WS_URL: &str = "wss://web.rustudio.org/__mcp_ws";
-pub const DEFAULT_PUBLIC_ORIGIN: &str = "https://web.rustudio.org";
+// Fork: defaults come from `rustudio_core::tunnel` (build-time RUSTUDIO_TUNNEL_ORIGIN).
 
 /// Connection phase shown in the MCP top-bar button & panel.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -87,7 +86,7 @@ pub fn relay_ws_url() -> String {
         .ok()
         .map(|s| s.trim().to_string())
         .filter(|s| !s.is_empty())
-        .unwrap_or_else(|| DEFAULT_RELAY_WS_URL.to_string())
+        .unwrap_or_else(rustudio_core::tunnel::mcp_ws_url)
 }
 
 /// Computes the expected HTTPS MCP endpoint URL for `session_id` before the
@@ -97,7 +96,7 @@ pub fn fallback_mcp_url(session_id: &str) -> String {
         .ok()
         .map(|s| s.trim().trim_end_matches('/').to_string())
         .filter(|s| !s.is_empty())
-        .unwrap_or_else(|| DEFAULT_PUBLIC_ORIGIN.to_string());
+        .unwrap_or_else(rustudio_core::tunnel::origin);
     format!("{origin}/__mcp/{session_id}")
 }
 
